@@ -1,0 +1,44 @@
+GLOBO GUÍA TURÍSTICA
+Dices un país, el globo gira a su continente y en la pantalla un planeta 3D vuela hasta él,
+lo ilumina y muestra su guía.
+
+PRIMERA VEZ
+1. Abre firmware/globo_guia/globo_guia.ino en el Arduino IDE, pon tu PASOS_VUELTA calibrado y súbelo.
+   Las conexiones son las mismas de tus otros códigos (D32, D33, D25, D26, VIN y GND).
+2. Cierra el Monitor Serial: solo un programa puede usar el puerto a la vez.
+3. Doble clic en iniciar.bat o en "Globo presentación" del escritorio. Deja abierta la ventana negra.
+   Para el día de la presentación, sigue PRESENTACION.txt.
+4. En la página: "Conectar globo" y elige el puerto del ESP32 (CP210x).
+5. Toca el micrófono y acepta el permiso.
+
+SIN CABLE (BLUETOOTH)
+1. Sube firmware/globo_guia_bluetooth en lugar de globo_guia. Si calibraste PASOS_VUELTA, pon el mismo valor.
+2. Windows: Configuración > Bluetooth y dispositivos > Agregar dispositivo > Bluetooth > "Globo". Solo una vez.
+3. Desconecta el USB de la laptop y alimenta el ESP32 con un cargador.
+4. En la página: "Conectar globo" y elige "Globo". Después se conecta solo cuando se enciende.
+El cable USB sigue funcionando con este programa.
+
+MEDIR LOS ÁNGULOS
+Botón "Ángulos": mueve el globo con -5, -1, +1, +5 hasta el continente, pulsa
+"Usar posición actual" en su fila y al final "Guardar ángulos".
+Empieza con América al frente y "Aquí es 0°".
+
+EN LA PANTALLA
+Arrastra para girar el planeta, usa la rueda para acercarte y haz clic en un país para verlo.
+Toca un lugar (1, 2, 3) para ver su foto. "Ver el mundo" o la tecla Escape vuelven al inicio.
+La primera vez que se abre en una computadora, el primer vuelo puede dar tirones: haz uno de prueba.
+
+CAMBIAR LA INFORMACIÓN
+web/datos/america.txt, europa.txt, africa.txt, asia.txt, oceania.txt. Una línea por país.
+Para fijar dónde sale la marca de un lugar, agrega #latitud,longitud después de su título.
+
+INTERNET
+Lo necesitan la voz, las fotos y las banderas. Escribir el país, el planeta 3D, los textos y el globo no.
+Las imágenes satelitales de cerca ya están guardadas en la carpeta cache. Si la borras, npm run preparar
+las descarga otra vez.
+
+PRUEBAS
+npm test
+
+VERSIÓN ANTERIOR
+La página con el mapa plano está completa en respaldo_web_mapa2d.

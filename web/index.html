@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globo guía turística</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230b2242'/><path d='M8 12c4-6 9-5 10-2s-3 3-3 6 5 2 5 6-3 5-5 5c-2-4 0-6-3-8s-5-3-4-7z' fill='%23ffc566'/></svg>">
+<link rel="preload" href="fuentes/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fuentes.css">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body class="cargando">
+<canvas id="escena" aria-label="Globo terráqueo. Arrástralo para girarlo o toca un país." role="img"></canvas>
+<div id="rotulos" class="rotulos"></div>
+<div class="velo" aria-hidden="true"></div>
+
+<header class="barra">
+  <button id="btn-mundo" type="button" hidden>Ver el mundo</button>
+  <button id="btn-angulos" type="button">Ángulos</button>
+  <button id="btn-globo" class="estado" type="button"><span class="punto"></span><span id="txt-globo">Conectar globo</span></button>
+</header>
+
+<h1 id="invitacion">Di el nombre de un país</h1>
+
+<article id="ficha" class="ficha" hidden aria-live="polite">
+  <header>
+    <h2 id="nombre"></h2>
+    <p class="origen"><img id="bandera" alt=""><span id="continente"></span></p>
+  </header>
+  <dl id="datos"></dl>
+  <figure class="foto">
+    <div id="fotos"></div>
+    <figcaption><span id="pie"></span><a id="credito" target="_blank" rel="noopener">Foto: Wikipedia</a></figcaption>
+  </figure>
+  <ol id="lugares" aria-label="Qué visitar"></ol>
+  <div class="par">
+    <section><h3>Qué comer</h3><p id="comida"></p></section>
+    <section><h3>¿Sabías que…?</h3><p id="dato"></p></section>
+  </div>
+  <p id="aviso" class="aviso" hidden>Antes de viajar, revisa las recomendaciones de seguridad de tu cancillería.</p>
+</article>
+
+<div class="hablar">
+  <button id="btn-voz" class="micro" type="button" aria-pressed="false" aria-label="Activar micrófono">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></svg>
+  </button>
+  <div class="dicho">
+    <p id="oido" aria-live="polite">Toca el micrófono y habla</p>
+    <form id="buscar">
+      <input id="texto" list="nombres" type="text" autocomplete="off" placeholder="O escríbelo aquí" aria-label="Escribe un país">
+      <datalist id="nombres"></datalist>
+      <button type="submit">Ir</button>
+    </form>
+  </div>
+</div>
+<p class="creditos">Imágenes de la Tierra: NASA</p>
+
+<dialog id="dlg-angulos" aria-labelledby="t-angulos">
+  <form method="dialog" id="form-angulos">
+    <h2 id="t-angulos">Ángulo de cada continente</h2>
+    <p>Posición del globo: <strong id="posicion">sin conectar</strong></p>
+    <div id="filas"></div>
+    <fieldset>
+      <legend>Mover el globo poco a poco</legend>
+      <button type="button" data-orden="j -5">−5°</button>
+      <button type="button" data-orden="j -1">−1°</button>
+      <button type="button" data-orden="j 1">+1°</button>
+      <button type="button" data-orden="j 5">+5°</button>
+      <button type="button" data-orden="z">Aquí es 0°</button>
+    </fieldset>
+    <p id="msg-angulos" role="status"></p>
+    <footer>
+      <button value="cerrar" formnovalidate>Cerrar</button>
+      <button type="button" id="guardar" class="principal">Guardar ángulos</button>
+    </footer>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

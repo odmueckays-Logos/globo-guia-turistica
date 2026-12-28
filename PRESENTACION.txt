@@ -1,0 +1,26 @@
+GLOBO: GUÍA PARA EL DÍA DE LA PRESENTACIÓN
+
+LLEVAR
+Laptop y cargador, globo con su cargador, cable USB de respaldo, celular con datos (por si falla el WiFi: la voz necesita internet).
+
+10 MINUTOS ANTES
+1. Conecta el cargador y el internet. Enciende el Bluetooth de la laptop y el globo. Cierra el Arduino IDE.
+2. Doble clic en "Globo presentación" (escritorio) y pulsa F11 si todavía se ven bordes.
+   Deja abierta la ventana negra. Cierra otras pestañas del globo que tengas en Edge.
+3. Arriba a la derecha debe decir "Globo en ...". Si no aparece en un minuto,
+   tócalo y elige "Globo" (Bluetooth) o CP210x (cable).
+4. Pon América al frente (Ángulos, botones -5 -1 +1 +5) y pulsa "Aquí es 0°". Luego "Cerrar".
+5. Prueba un país por continente: Ecuador, Francia, Egipto, Japón, Australia. Así también se quitan los tirones.
+6. Pulsa Escape para volver al planeta.
+
+DURANTE
+- Barra espaciadora: enciende o apaga el micrófono. Apágalo mientras hablas tú: si nombras un país, el globo se va.
+- Escape: vuelve al planeta.
+
+SI ALGO FALLA
+- No entiende la voz: escribe el país y pulsa Enter.
+- Sin internet: escribe los países. Siguen el planeta, los textos y el globo; faltan fotos y banderas.
+- El globo no se mueve: apágalo y enciéndelo; se reconecta solo. Si sigue igual, conecta el cable USB a la laptop.
+- Apunta mal: pon América al frente y pulsa "Aquí es 0°". No hay que medir todo otra vez.
+- Se cerró la página: doble clic otra vez en el acceso directo.
+- Ángulos dañados: copia angulos_respaldo.json encima de angulos.json.

@@ -1,0 +1,49 @@
+GLOBO - CÓDIGOS
+ESP32 + ULN2003 + 28BYJ-48
+
+Cada código está en su propia carpeta. Abre el .ino de adentro con el Arduino IDE.
+(El IDE necesita que la carpeta y el .ino tengan el mismo nombre; no los muevas de carpeta.)
+
+
+QUÉ HACE CADA UNO
+-----------------
+boton_alternar
+  Un botón. Cada vez que lo presionas: va a ANGULO, luego vuelve a 0, y así.
+
+angulo_variable
+  Cambias la variable ANGULO, subes el código y el motor va a ese ángulo.
+  Recuerda dónde quedó, así que cada ángulo es absoluto.
+
+angulo_serial
+  Escribes un ángulo en el Monitor Serial (115200, "Nueva linea") y va ahí.
+  También sirve para medir el ángulo de cada continente.
+
+competencia_continentes
+  Un botón por continente. Presionas uno y el globo gira a su ángulo.
+  Recuerda la posición aunque se apague. Por Serial: "j 5" para alinear, "z" = aquí es América.
+
+
+CONEXIONES (todos iguales)
+--------------------------
+ESP32 GPIO 32  -> ULN2003 IN1
+ESP32 GPIO 33  -> ULN2003 IN2
+ESP32 GPIO 25  -> ULN2003 IN3
+ESP32 GPIO 26  -> ULN2003 IN4
+ESP32 VIN (5V) -> ULN2003 +
+ESP32 GND      -> ULN2003 -
+Motor          -> conector blanco en la placa ULN2003
+
+Botón (boton_alternar): un pin a GPIO 27, el otro a GND.
+
+Botones (competencia_continentes): cada uno entre su GPIO y GND.
+  America 27 | Europa 14 | Africa 13 | Asia 18 | Oceania 19
+
+
+ANTES DE USARLOS
+----------------
+1. En todos, cambia PASOS_VUELTA por tu valor calibrado.
+2. En competencia_continentes, mide los ángulos:
+   - Sube angulo_serial con el globo en América (queda como 0°).
+   - Escribe ángulos hasta que el puntero quede sobre cada continente.
+   - Anota el ángulo y ponlo en la tabla CONT.
+3. Al encender, no presiones ningún botón: el ESP32 lee cómo está cada botón en reposo.
