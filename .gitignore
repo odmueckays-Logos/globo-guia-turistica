@@ -1,2 +1,5 @@
 cache/
 node_modules/
+tableta/externo/
+tableta/horneado/
+tableta/*.apk

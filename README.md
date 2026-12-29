@@ -30,7 +30,8 @@ Los detalles están en [LEEME.txt](LEEME.txt), y la lista para exponerlo en [PRE
 | `web/` | La página: planeta 3D, voz, conexión con el globo y datos de los países |
 | `servidor.js` | Servidor local; guarda los ángulos y las imágenes satelitales |
 | `firmware/globo_guia/` | Programa del ESP32 por cable USB |
-| `firmware/globo_guia_bluetooth/` | El mismo programa, también por Bluetooth (en pruebas) |
+| `firmware/globo_guia_bluetooth/` | El mismo programa, también por Bluetooth; es el que usa la tablet |
+| `tableta/` | App para la tablet: funciona sin computador ni internet ([cómo se arma](tableta/LEEME.md)) |
 | `codigos_originales/` | Los primeros códigos del motor, de donde salió el proyecto |
 | `respaldo_web_mapa2d/` | Primera versión de la página, con mapa plano |
 | `herramientas/` | Descarga de imágenes y generación del mapa |
@@ -41,6 +42,8 @@ Las decisiones de diseño están en [DISENO.md](DISENO.md).
 ## Créditos
 
 - Imágenes de la Tierra: NASA (Blue Marble y luces nocturnas VIIRS, por GIBS).
-- Fotos: Wikipedia, con enlace a cada autor desde la página. Banderas: flagcdn.com.
+- Fotos: Wikipedia y Wikimedia Commons; cada una muestra su crédito en la página y en la tablet.
+- Voz sin internet en la tablet: [Vosk](https://alphacephei.com/vosk/) (licencia Apache 2.0).
+- Banderas: flagcdn.com.
 - Contornos de los países: Natural Earth.
 - [Three.js](https://threejs.org) (licencia MIT) y letras Alegreya (licencia OFL); sus licencias van incluidas.
