@@ -36,12 +36,12 @@ Primero una app de prueba con lo dudoso: fluidez, micrófono y Bluetooth. El pla
 Medido en la tablet a resolución completa (1280x800):
 - **Planeta:** 50 a 57 cuadros por segundo en los vuelos, peor cuadro 25 a 43 ms; memoria de la app 121 MB.
 - **Voz (Vosk):** 1156 de 1158 audios sintéticos bien en el computador; 59 de 59 en la tablet, a 0,61 del tiempo real.
-  El micrófono graba. Falta probar con una persona hablando.
+  El micrófono graba. Con una persona hablando reconoció «Ecuador»; falta probar con ruido.
 - **Bluetooth:** encuentra «Globo», se conecta sin código y el globo confirmó 0,0 (Ecuador) y -185,0 (Fiyi).
 - Arranque: planeta en 1,5 s y voz en 5 s; la primera vez copia el modelo (2,4 s más).
 
 Por pulir: línea oscura punteada entre el planeta y la atmósfera; contornos de islas borrosos fuera de la zona del país.
-Falta: guía, fotos, banderas, tipografías, rótulos, ángulos editables, tocar un país en el planeta, cierre como quiosco.
+Estado al 29-12-2026: app completa y probada en la tablet con los 193 países, la voz y el globo real. No se hizo el cierre como quiosco: el botón de inicio de Android sigue saliendo de la app.
 
 Armar e instalar: `node tableta/horno/hornear.js` y después `node tableta/armar.js --instalar`.
 `tableta/externo/` (Vosk 0.3.47, JNA 5.13.0, modelo vosk-model-small-es-0.42) y `tableta/horneado/` no van en git.
